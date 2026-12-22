@@ -35,6 +35,7 @@ O objetivo é facilitar o acompanhamento da infraestrutura, permitindo identific
 
 ## 📂 Estrutura do projeto
 
+```text
 linuxwatch/
 ├── app.py
 ├── database.py
@@ -51,33 +52,38 @@ linuxwatch/
 │       └── dashboard.js
 └── templates/
     └── index.html
+```
 
 ## ⚙️ Configuração
 
 Clone o repositório:
 
+```bash
 git clone URL_DO_REPOSITORIO
 cd linuxwatch
+```
 
 Crie um ambiente virtual:
 
-
+```bash
 python3 -m venv venv
 source venv/bin/activate
+```
 
 Instale as dependências:
 
-
+```bash
 pip install Flask psutil "psycopg[binary]" python-dotenv
+```
 
+Configure o arquivo `.env`:
 
-Configurei o arquivo .env:
-
+```env
 DB_HOST=localhost
 DB_NAME=linuxwatch_db
 DB_USER=linuxwatch_user
-DB_PASSWORD=senha
-
+DB_PASSWORD=sua_senha
+```
 
 Configure o PostgreSQL e as tabelas necessárias antes de iniciar a aplicação.
 
@@ -85,22 +91,26 @@ Configure o PostgreSQL e as tabelas necessárias antes de iniciar a aplicação.
 
 Inicie o servidor:
 
+```bash
 python app.py
+```
 
 Acesse no navegador:
 
+```text
 http://localhost:5000
+```
 
 ## 🔌 Endpoints da API
 
-| Endpoint   | Descrição |
-|-----------------------------------------------------
-| /          | Dashboard principal
-| /health    | Verificação de funcionamento da API 
-| /metrics   | Métricas atuais do servidor 
-| /history   | Histórico de métricas
-| /services  | Status dos serviços Linux
-| /incidents | Histórico de incidentes
+| Endpoint | Descrição |
+|---|---|
+| `/` | Dashboard principal |
+| `/health` | Verificação de funcionamento da API |
+| `/metrics` | Métricas atuais do servidor |
+| `/history` | Histórico de métricas |
+| `/services` | Status dos serviços Linux |
+| `/incidents` | Histórico de incidentes |
 
 ## 📊 Monitoramento
 
