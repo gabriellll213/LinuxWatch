@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>LinuxWatch | Dashboard</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <header class="topbar">
+        <div>
+            <h1>LinuxWatch</h1>
+            <p>Monitoramento de servidores Linux</p>
+        </div>
+
+        <div class="status">
+            <span class="status-dot"></span>
+            Servidor online
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section class="welcome">
+            <h2>Painel de monitoramento</h2>
+            <p>Acompanhe o desempenho do seu servidor em tempo real.</p>
+        </section>
+
+        <!-- INDICADORES -->
+        <section class="cards">
+
+            <div class="card">
+                <h3>Processador (CPU)</h3>
+                <p class="value" id="cpu">--%</p>
+                <span>Utilização atual</span>
+            </div>
+
+            <div class="card">
+                <h3>Memória RAM</h3>
+                <p class="value" id="memoria">--%</p>
+                <span>Memória utilizada</span>
+            </div>
+
+            <div class="card">
+                <h3>Armazenamento</h3>
+                <p class="value" id="disco">--%</p>
+                <span>Espaço utilizado</span>
+            </div>
+
+            <div class="card">
+                <h3>Tempo de atividade</h3>
+                <p class="value uptime" id="uptime">--</p>
+                <span>Servidor ligado</span>
+            </div>
+
+        </section>
+
+        <!-- MONITORAMENTO DE SERVIÇOS -->
+        <section class="alerts">
+
+            <h2>Monitoramento de serviços</h2>
+
+            <div class="alert-grid">
+
+                <div class="alert-card normal" id="servicoNginx">
+                    <h3>Nginx</h3>
+                    <p id="statusNginx">Verificando...</p>
+                </div>
+
+                <div class="alert-card normal" id="servicoPostgresql">
+                    <h3>PostgreSQL</h3>
+                    <p id="statusPostgresql">Verificando...</p>
+                </div>
+
+                <div class="alert-card normal" id="servicoSSH">
+                    <h3>SSH</h3>
+                    <p id="statusSSH">Verificando...</p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ALERTAS DOS RECURSOS -->
+        <section class="alerts">
+
+            <h2>Status dos recursos</h2>
+
+            <div class="alert-grid">
+
+                <div class="alert-card normal" id="alertaCPU">
+                    <h3>Processador (CPU)</h3>
+                    <p id="statusCPU">Verificando...</p>
+                </div>
+
+                <div class="alert-card normal" id="alertaRAM">
+                    <h3>Memória RAM</h3>
+                    <p id="statusRAM">Verificando...</p>
+                </div>
+
+                <div class="alert-card normal" id="alertaDisco">
+                    <h3>Armazenamento</h3>
+                    <p id="statusDisco">Verificando...</p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- GRÁFICOS -->
+        <section class="charts">
+
+            <h2>Histórico de desempenho</h2>
+
+            <div class="chart-card">
+                <h3>Uso do processador (CPU)</h3>
+                <canvas id="graficoCPU"></canvas>
+            </div>
+
+            <div class="chart-card">
+                <h3>Uso da memória RAM</h3>
+                <canvas id="graficoMemoria"></canvas>
+            </div>
+
+            <div class="chart-card">
+                <h3>Uso do armazenamento</h3>
+                <canvas id="graficoDisco"></canvas>
+            </div>
+
+        </section>
+
+        <!-- HISTÓRICO DE INCIDENTES -->
+        <section class="alerts">
+
+            <h2>Histórico de incidentes</h2>
+
+            <div id="listaIncidentes">
+                <p>Carregando incidentes...</p>
+            </div>
+
+        </section>
+
+        <!-- INFORMAÇÕES DO SERVIDOR -->
+        <section class="server-info">
+
+            <h3>Informações do servidor</h3>
+
+            <p>Nome: <strong id="servidor">Carregando...</strong></p>
+
+            <p>Sistema operacional:
+                <strong id="sistema">Carregando...</strong>
+            </p>
+
+            <p>Última atualização:
+                <strong id="atualizacao">--</strong>
+            </p>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>LinuxWatch - Projeto de monitoramento Linux</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+
+</body>
+</html>
